@@ -8,9 +8,9 @@ Aplikasi Streamlit ini mengimplementasikan pipeline machine learning end-to-end
 preferensi tingkat sangrai kopi (roast level) berdasarkan profil demografis dan
 kebiasaan menyeduh konsumen.
 
-Dataset: 24_Coffee_Taste_Test.csv (lokal dari folder data)
+Dataset: Coffee Taste Test Survey Dataset (Kaggle)
+https://www.kaggle.com/datasets/nalisha/coffee-taste-test-survey-dataset
 """
-
 
 import os
 import numpy as np
