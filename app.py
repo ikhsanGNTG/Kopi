@@ -129,11 +129,22 @@ def load_data(uploaded_file):
             + ", ".join(missing)
         )
 
-    if df.duplicated().sum() > 0:
-        df = df.drop_duplicates()
+    # (debug) Tampilkan metrik singkat agar mudah dibandingkan antara lokal vs deploy
+    before_dupes = len(df)
+    dup_count = int(df.duplicated().sum())
+
+    # drop_duplicates() TIDAK dipakai agar tidak mengurangi jumlah responden
+    # secara tidak sengaja saat deploy.
+    after_dupes = len(df)
+
+    st.caption(
+        f"Debug load_data(): rows (tanpa drop_duplicates)={before_dupes}, duplikat_terdeteksi={dup_count}"
+    )
+
 
     df[TARGET] = df[TARGET].fillna(df[TARGET].mode()[0])
     return df
+
 
 
 # --------------------------------------------------------------------------------------
